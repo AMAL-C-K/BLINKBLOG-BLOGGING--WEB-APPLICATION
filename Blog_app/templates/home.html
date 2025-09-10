@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<table style="margin: 20px;">    
+    <tr>
+        <th>📌 CATEGORIES : </th>
+
+        {% for category in category %}
+        
+        <th><a href="{% url 'category_filter' category.id %}" style="text-decoration: none;">{{category.category}}</a><span> |</span></th>
+        
+        {% endfor %}
+    </tr> 
+</table>
+
+
+  
+   
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4">
+    
+    {% for blog in page_obj %}
+    <div class="col">
+        <div class="card h-100">
+            <img src="{{blog.thumbnail_image.url}}" class="card-img-top" alt="Image" style="height: 160px;">
+            <div class="card-body">
+                <a href="{% url 'blog' blog.id %}" style="text-decoration: none;">
+                    <h5 class="card-title text-center" style="color: black;">{{blog.title}}</h5>
+                </a>
+                <p class="text-start text-dark mb-1" style="font-size: 14px;"><span style="color: green;">📌Category:</span><a href="{% url 'category_filter' blog.category.id %}" style="text-decoration: none;">{{blog.category}}</a></p>
+                <p class="text-start text-dark mb-1 text-muted">Author: {{blog.author.username}}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- pagination -->
+
+    <div class="pagination">
+            {% if page_obj.has_previous %}
+
+        <a href="?page=1">&laquo; First</a>&nbsp;
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>&nbsp;
+            
+            {% endif %}
+        
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>&nbsp;
+
+            {% if page_obj.has_next %}
+
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>&nbsp;
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>&nbsp;
+      
+          {% endif %}
+          
+    </div>
+
+
+{% endblock %}
